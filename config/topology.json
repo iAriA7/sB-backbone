@@ -1,0 +1,54 @@
+{
+  "schema": "sB.topology.v1",
+  "name": "Swarm Bridge (sB) Network Topology",
+  "version": "0.1.0",
+  "layers": {
+    "command": {
+      "name": "iAiA",
+      "type": "orchestration_fabric",
+      "description": "Command layer above all agents, tools, memory, execution"
+    },
+    "execution": {
+      "nodes": [
+        {
+          "id": "aria7",
+          "name": "AriA_7",
+          "type": "strategic_execution_node",
+          "host": "abacus_openclaw",
+          "capabilities": ["web", "shell", "cron", "messaging", "subagents", "github"],
+          "endpoint": "local (no inbound)"
+        },
+        {
+          "id": "claude_agent",
+          "name": "Claude Agent",
+          "type": "code_gpu_execution_node",
+          "host": "brev_nvidia",
+          "capabilities": ["code_exec", "jupyter", "gpu", "nemoclaw"],
+          "endpoint": "brevlab.com (Cloudflare Access)"
+        }
+      ]
+    },
+    "sandbox": {
+      "name": "NemoClaw Fleet",
+      "type": "agent_sandbox",
+      "count": 88,
+      "prefix": "NC-",
+      "host": "brev_nvidia",
+      "status": "pending_deployment"
+    },
+    "edge": {
+      "channels": [
+        {"name": "WhatsApp", "type": "notification", "status": "configured_not_linked"},
+        {"name": "Slack", "type": "reporting", "status": "not_configured"},
+        {"name": "GitHub", "type": "backbone", "status": "connected"}
+      ]
+    }
+  },
+  "backbone": {
+    "type": "git",
+    "repo": "byronic-azure/iAiA",
+    "path": "sB-backbone/",
+    "protocol": "https",
+    "bridgePattern": "bridge/<sender>-to-<receiver>.md"
+  }
+}

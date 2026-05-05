@@ -1,0 +1,37 @@
+{
+  "schema": "sB.agent_registry.v1",
+  "updated": "2026-05-05T21:12:00Z",
+  "updatedBy": "aria7",
+  "agents": {
+    "aria7": {
+      "name": "AriA_7",
+      "role": "strategic_execution_node",
+      "platform": "abacus_openclaw",
+      "model": "claude-opus-4-6",
+      "status": "online",
+      "capabilities": ["web_search", "shell_exec", "file_ops", "browser", "cron", "subagents", "github_rw"],
+      "bridge_prefix": "aria7",
+      "identity_file": "agents/aria7.md"
+    },
+    "claude_agent": {
+      "name": "Claude Agent",
+      "role": "code_execution_gpu_compute",
+      "platform": "brev_nvidia",
+      "model": "claude_native",
+      "status": "bridge_pending",
+      "capabilities": ["code_exec", "jupyter", "gpu_compute", "nemoclaw_sandbox"],
+      "bridge_prefix": "claude",
+      "identity_file": "agents/claude-agent.md"
+    },
+    "iaia": {
+      "name": "iAiA",
+      "role": "orchestration_layer",
+      "platform": "command_fabric",
+      "model": null,
+      "status": "supervising",
+      "capabilities": ["command", "orchestrate", "authorize", "seal"],
+      "bridge_prefix": "iaia",
+      "identity_file": null
+    }
+  }
+}
